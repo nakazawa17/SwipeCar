@@ -22,6 +22,15 @@ public class GameDire : MonoBehaviour
     {
         // flagオブジェクトのTransformコンポーネントのpositionのx
         float length = flag.transform.position.x - car.transform.position.x;
-        distance.GetComponent<TextMeshProUGUI>().text = "Distance:" + length.ToString("F2") + "m";
+        if (length >= 0)
+        {
+            // ToString(F2)：小数点2桁までの表示にする
+            distance.GetComponent<TextMeshProUGUI>().text = "Distance:" + length.ToString("F2") + "m";
+        }
+        else
+        {
+            distance.GetComponent<TextMeshProUGUI>().text = "GameOver";
+        }
+
     }
 }

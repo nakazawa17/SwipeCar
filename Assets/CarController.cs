@@ -18,14 +18,18 @@ public class CarController : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
+            // Input.mousePosition:画面左下が原点(0,0)
             this.startPos = Input.mousePosition;
         }
         else if (Input.GetMouseButtonUp(0))
         {
             Vector2 endPos = Input.mousePosition;
+            // ボタンを押した位置(のx座標) - ボタンを離した位置(のx座標)
             float swipeLength = endPos.x - this.startPos.x;
-
             this.speed = swipeLength / 500.0f;
+
+            // AudioSourceコンポーネントからPlayメソッドを呼び出し
+            GetComponent<AudioSource>().Play();
         }
 
         transform.Translate(this.speed, 0, 0);
